@@ -17,8 +17,9 @@
   --head:'Outfit',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--asphalt)}
-body{background:var(--asphalt);color:var(--white);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{background:var(--asphalt);overflow-x:clip}
+html,body{max-width:100%}
+body{background:var(--asphalt);color:var(--white);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1240px,92vw);margin:0 auto}
@@ -32,8 +33,8 @@ h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1;letter-spacing:-.
 .btn-o:hover{border-color:var(--yellow);color:var(--yellow);transform:translateY(-2px)}
 .btn svg{width:18px;height:18px}
 /* grain */
-body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{background-position:0 0}25%{background-position:-37px 21px}50%{background-position:29px -33px}75%{background-position:-23px -11px}100%{background-position:0 0}}
 
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
@@ -111,7 +112,7 @@ section{position:relative}
 
 /* big / small */
 .bigsmall{height:260vh}
-.bs-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.bs-pin{position:sticky;top:0;height:100vh;overflow:hidden;width:100%;display:grid;place-items:center}
 .bs-bg{position:absolute;inset:0;background-size:cover;background-position:center}
 .bs-bg.a{background-image:url(img/truck-tyres.jpg)}
 .bs-bg.b{background-image:url(img/flat.jpg);opacity:0}
@@ -157,13 +158,13 @@ section{position:relative}
 .wash .m1{left:0;top:0;width:62%;height:80%}
 .wash .m2{right:0;top:12%;width:44%;height:52%}
 .wash .m3{right:8%;bottom:0;width:36%;height:34%;z-index:2;border:6px solid var(--asphalt)}
-.bubbles{position:absolute;inset:0;pointer-events:none;z-index:3}
+.bubbles{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;border-radius:10px}
 .bubbles i{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.1) 22%,rgba(200,225,255,.06) 60%,rgba(255,255,255,.35) 100%);box-shadow:inset 0 0 6px rgba(255,255,255,.35);animation:bub linear infinite}
 @keyframes bub{to{transform:translate(var(--dx),-760px);opacity:0}}
 .coalm{height:640px;border-radius:10px;overflow:hidden;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.5)}
 .coalm img{width:100%;height:118%;object-fit:cover}
 .coalm::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(255,90,20,.25),transparent 50%);mix-blend-mode:screen}
-#embers{position:absolute;inset:0;z-index:2;pointer-events:none}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .coal-badge{position:absolute;z-index:3;left:-28px;bottom:40px;background:var(--yellow);color:#fff;padding:20px 24px;border-radius:6px;font-family:var(--head);font-weight:700;line-height:.95;font-size:28px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
 .coal-badge small{display:block;font-size:12px;letter-spacing:.2em;margin-bottom:6px}
 
@@ -179,7 +180,8 @@ section{position:relative}
 .proof p{color:var(--mute);margin-bottom:34px}
 
 /* visit */
-.visit-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:22px}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px}
+.info b{overflow-wrap:anywhere}
 .info{display:grid;gap:14px}
 .info a,.info div.box{display:block;background:var(--coal);border:1px solid var(--line);border-radius:10px;padding:28px 30px;transition:border-color .3s,transform .3s}
 .info a:hover{border-color:var(--yellow);transform:translateX(6px)}
@@ -223,7 +225,8 @@ footer{border-top:1px solid var(--line);padding:70px 0 120px;margin-top:150px}
   .coalm{height:440px}
   .coal-badge{left:16px}
   .clock{display:none}
-  .visit-grid{grid-template-columns:1fr}
+  .visit-grid{grid-template-columns:minmax(0,1fr)}
+  .info a b[style]{font-size:17px!important}
   .tread-band{background-attachment:scroll}
   .foot p{text-align:left}
   .callbar{display:flex;position:fixed;z-index:60;left:12px;right:12px;bottom:12px;justify-content:center;align-items:center;gap:10px;background:var(--yellow);color:#fff;font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;padding:16px;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
